@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineVault — Premium Kino Platformasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4AF37;
+    --gold-light: #F0D060;
+    --bg-dark: #0A0A0F;
+    --bg-card: #111118;
+    --bg-glass: rgba(255,255,255,0.04);
+    --text-primary: #F5F0E8;
+    --text-muted: #7A7A8A;
+    --accent-red: #C0392B;
+    --accent-teal: #1ABC9C;
+    --border: rgba(212,175,55,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(10,10,15,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .logo span { color: var(--accent-red); -webkit-text-fill-color: var(--accent-red); }
+
+  nav { display: flex; gap: 36px; align-items: center; }
+  nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: var(--gold); }
+
+  .nav-btn {
+    background: linear-gradient(135deg, var(--gold) 0%, #B8961E 100%);
+    color: #0A0A0F !important;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    -webkit-text-fill-color: #0A0A0F !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+  .nav-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(212,175,55,0.4); }
+
+  .hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(139,69,19,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 70%, rgba(212,175,55,0.08) 0%, transparent 50%),
+      linear-gradient(160deg, #0A0A0F 0%, #12121A 50%, #0A0A0F 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 60px;
+    max-width: 700px;
+    animation: fadeUp 1s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212,175,55,0.1);
+    border: 1px solid var(--border);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    font-weight: 900;
+    line-height: 1.0;
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    font-size: 18px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 500px;
+  }
+
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--gold) 0%, #B8961E 100%);
+    color: #0A0A0F;
+    padding: 16px 36px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(212,175,55,0.35); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+    padding: 16px 36px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 15px;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    cursor: pointer;
+    background: transparent;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); background: rgba(212,175,55,0.05); }
+
+  .section { padding: 100px 60px; position: relative; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 60px;
+  }
+
+  .section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 700; line-height: 1.1; }
+
+  .section-link {
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    transition: all 0.3s;
+  }
+  .section-link:hover { border-color: var(--gold); gap: 14px; }
+
+  .movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px;
+  }
+
+  .movie-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+    cursor: pointer;
+    position: relative;
+  }
+  .movie-card:hover { transform: translateY(-8px) scale(1.01); box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 0 0 1px var(--border); }
+
+  .movie-thumb {
+    position: relative;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background: #1a1a22;
+  }
+  .movie-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .movie-card:hover .movie-thumb img { transform: scale(1.08); }
+
+  .play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .movie-card:hover .play-overlay { opacity: 1; }
+
+  .play-btn {
+    width: 68px; height: 68px;
+    background: rgba(212,175,55,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+    border: 2px solid var(--gold-light);
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 8px 32px rgba(212,175,55,0.5);
+  }
+  .movie-card:hover .play-btn { transform: scale(1); }
+  .play-btn svg { fill: #0A0A0F; margin-left: 5px; }
+
+  .rating-badge {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .genre-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--accent-red);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .movie-info { padding: 20px; }
+  .movie-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 6px; line-height: 1.2; }
+  .movie-meta { display: flex; gap: 12px; font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+  .movie-meta span { display: flex; align-items: center; gap: 4px; }
+  .movie-desc {
+    font-size: 13px; color: var(--text-muted); line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; margin-bottom: 16px;
+  }
+
+  .critic-section {
+    background: linear-gradient(135deg, rgba(212,175,55,0.05) 0%, rgba(10,10,15,0) 60%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .critic-avatar { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 2px solid var(--gold); flex-shrink: 0; background: #1a1a22; }
+  .critic-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .critic-name { font-size: 12px; font-weight: 600; color: var(--gold); letter-spacing: 0.5px; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+  .critic-name .badge { background: rgba(212,175,55,0.15); color: var(--gold); font-size: 10px; padding: 1px 6px; border-radius: 100px; letter-spacing: 1px; text-transform: uppercase; }
+  .critic-review { font-size: 13px; color: #9A9AAA; line-height: 1.55; font-style: italic; }
+
+  .featured-section {
+    padding: 80px 60px;
+    background: linear-gradient(160deg, #0D0D14 0%, #0A0A0F 100%);
+  }
+  .featured-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .featured-video-wrap {
+    position: relative; border-radius: 16px; overflow: hidden;
+    aspect-ratio: 16/9; cursor: pointer;
+    border: 1px solid var(--border); box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+  }
+  .featured-video-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+  .featured-video-wrap:hover img { transform: scale(1.04); }
+  .featured-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 60%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .featured-play {
+    width: 88px; height: 88px;
+    background: rgba(212,175,55,0.85);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 20px rgba(212,175,55,0.1), 0 0 0 40px rgba(212,175,55,0.05);
+    transition: all 0.3s; border: 3px solid var(--gold-light);
+  }
+  .featured-video-wrap:hover .featured-play { transform: scale(1.1); box-shadow: 0 0 0 24px rgba(212,175,55,0.15), 0 0 0 48px rgba(212,175,55,0.07); }
+  .featured-play svg { fill: #0A0A0F; margin-left: 7px; width: 32px; height: 32px; }
+
+  .featured-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .featured-tag::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+  .featured-title { font-family: 'Playfair Display', serif; font-size: clamp(36px, 4vw, 56px); font-weight: 900; line-height: 1.05; margin-bottom: 20px; }
+  .featured-title em { font-style: italic; background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .featured-synopsis { font-size: 16px; color: #7A7A8A; line-height: 1.75; margin-bottom: 32px; }
+  .featured-stats { display: flex; gap: 32px; margin-bottom: 36px; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .stat-value { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--gold); display: block; }
+  .stat-label { font-size: 12px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  .critic-profile { display: flex; align-items: flex-start; gap: 20px; background: var(--bg-glass); border: 1px solid var(--border); border-radius: 12px; padding: 24px; backdrop-filter: blur(8px); margin-bottom: 36px; }
+  .critic-profile-avatar { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; border: 2px solid var(--gold); flex-shrink: 0; background: #1a1a22; }
+  .critic-profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .critic-profile-name { font-weight: 700; font-size: 16px; margin-bottom: 2px; }
+  .critic-profile-role { font-size: 12px; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+  .critic-profile-quote { font-size: 15px; color: #9A9AAA; line-height: 1.65; font-style: italic; position: relative; padding-left: 20px; }
+  .critic-profile-quote::before { content: '"'; position: absolute; left: 0; top: -4px; font-family: 'Playfair Display', serif; font-size: 40px; color: var(--gold); line-height: 1; opacity: 0.6; }
+
+  /* VIDEO MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 9999; display: none;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(16px);
+  }
+  .modal-overlay.active { display: flex; }
+
+  .modal-content {
+    position: relative;
+    width: 92vw; max-width: 860px; max-height: 92vh;
+    overflow-y: auto; border-radius: 16px;
+    background: #0F0F18; border: 1px solid var(--border);
+    padding: 0 0 32px 0;
+    scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+    animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .modal-content::-webkit-scrollbar { width: 5px; }
+  .modal-content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  @keyframes scaleIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-close {
+    position: sticky; top: 12px; float: right;
+    margin: 12px 12px 0 0; z-index: 10;
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%; color: white; font-size: 20px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { background: var(--gold); color: #0A0A0F; }
+
+  .modal-video {
+    border-radius: 0; overflow: hidden;
+    aspect-ratio: 16/9; background: #000; position: relative; clear: both;
+  }
+  .modal-video > div,
+  .modal-video iframe { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+
+  .modal-title { margin: 18px 28px 0; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; }
+
+  /* COMMENTS */
+  .comments-section { padding: 24px 28px 0; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 24px; }
+  .comments-header { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+  .comments-icon { font-size: 20px; }
+  .comments-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; }
+  .comments-count { margin-left: auto; font-size: 12px; color: var(--text-muted); background: rgba(255,255,255,0.05); padding: 4px 12px; border-radius: 100px; border: 1px solid rgba(255,255,255,0.08); }
+
+  .comment-write { display: flex; gap: 14px; margin-bottom: 28px; align-items: flex-start; }
+  .comment-write-avatar { width: 40px; height: 40px; border-radius: 50%; background: rgba(212,175,55,0.12); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .comment-write-box { flex: 1; }
+  .comment-name-input {
+    width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px 8px 0 0; padding: 10px 14px; color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; outline: none; border-bottom: none; transition: border-color 0.2s;
+  }
+  .comment-name-input:focus { border-color: var(--gold); }
+  .comment-textarea {
+    width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0 0 8px 8px; padding: 12px 14px; color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none; resize: vertical;
+    min-height: 80px; transition: border-color 0.2s; border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  .comment-textarea:focus { border-color: var(--gold); }
+  .comment-textarea::placeholder, .comment-name-input::placeholder { color: #444; }
+
+  .comment-write-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .comment-rating-pick { display: flex; align-items: center; }
+  .star-pick { color: #333; font-size: 20px; cursor: pointer; transition: color 0.15s, transform 0.15s; line-height: 1; }
+  .star-pick:hover, .star-pick.active { color: var(--gold); transform: scale(1.2); }
+
+  .comment-submit-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: linear-gradient(135deg, var(--gold), #B8961E); color: #0A0A0F;
+    border: none; border-radius: 8px; padding: 10px 22px; font-size: 13px; font-weight: 700;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.25s;
+  }
+  .comment-submit-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(212,175,55,0.3); }
+
+  .no-comments { text-align: center; color: #444; font-size: 14px; padding: 30px 0; border: 1px dashed rgba(255,255,255,0.07); border-radius: 10px; }
+
+  .comment-item { display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.05); animation: fadeUp 0.4s ease both; }
+  .comment-item:last-child { border-bottom: none; }
+  .comment-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #1a1a30, #2a2a40); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: var(--gold); flex-shrink: 0; border: 1px solid var(--border); }
+  .comment-body { flex: 1; }
+  .comment-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+  .comment-author { font-weight: 700; font-size: 14px; }
+  .comment-stars { color: var(--gold); font-size: 12px; letter-spacing: 1px; }
+  .comment-time { font-size: 11px; color: #444; margin-left: auto; }
+  .comment-text { font-size: 14px; color: #9A9AAA; line-height: 1.6; }
+  .comment-like-btn {
+    background: none; border: 1px solid rgba(255,255,255,0.08); color: #555;
+    border-radius: 100px; padding: 4px 12px; font-size: 12px; cursor: pointer;
+    margin-top: 8px; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .comment-like-btn:hover, .comment-like-btn.liked { border-color: var(--gold); color: var(--gold); background: rgba(212,175,55,0.08); }
+
+  .divider { width: 60px; height: 2px; background: linear-gradient(to right, var(--gold), transparent); margin: 16px 0; }
+
+  footer { padding: 60px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  footer p { color: var(--text-muted); font-size: 14px; }
+
+  .stars { color: var(--gold); font-size: 13px; letter-spacing: 2px; }
+
+  .scroll-progress { position: fixed; top: 0; left: 0; height: 2px; background: linear-gradient(to right, var(--gold), var(--gold-light)); z-index: 9999; transition: width 0.1s; }
+
+  .admin-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18);
+    color: #ccc; padding: 9px 18px; border-radius: 4px; font-size: 13px; font-weight: 600;
+    cursor: pointer; letter-spacing: 0.5px; transition: all 0.25s; font-family: 'DM Sans', sans-serif;
+  }
+  .admin-btn:hover { background: rgba(212,175,55,0.15); border-color: var(--gold); color: var(--gold); }
+
+  .admin-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 9998; display: none; align-items: center; justify-content: center; backdrop-filter: blur(12px); }
+  .admin-overlay.active { display: flex; }
+
+  .admin-panel {
+    background: #13131C; border: 1px solid var(--border); border-radius: 16px;
+    width: 540px; max-width: 95vw; padding: 40px; position: relative;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+    animation: scaleIn 0.35s cubic-bezier(0.175,0.885,0.32,1.275);
+  }
+  .admin-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 50%; color: #aaa; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .admin-close:hover { background: var(--accent-red); color: #fff; border-color: var(--accent-red); }
+  .admin-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+  .admin-title span { color: var(--gold); }
+  .admin-subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 32px; }
+  .admin-form-group { margin-bottom: 18px; }
+  .admin-label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .admin-input { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 13px 16px; color: var(--text-primary); font-family: 'DM Sans', sans-serif; font-size: 14px; transition: border-color 0.25s; outline: none; }
+  .admin-input:focus { border-color: var(--gold); background: rgba(212,175,55,0.05); }
+  .admin-input::placeholder { color: #555; }
+  .admin-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .admin-submit { width: 100%; background: linear-gradient(135deg, var(--gold) 0%, #B8961E 100%); color: #0A0A0F; border: none; border-radius: 8px; padding: 15px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; letter-spacing: 0.5px; margin-top: 8px; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .admin-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,175,55,0.35); }
+  .admin-divider { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin: 28px 0; }
+  .admin-list-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; }
+  .admin-movie-list { display: flex; flex-direction: column; gap: 10px; max-height: 180px; overflow-y: auto; padding-right: 4px; }
+  .admin-movie-list::-webkit-scrollbar { width: 4px; }
+  .admin-movie-list::-webkit-scrollbar-track { background: transparent; }
+  .admin-movie-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  .admin-movie-item { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; padding: 10px 14px; }
+  .admin-movie-item img { width: 56px; height: 36px; object-fit: cover; border-radius: 4px; flex-shrink: 0; }
+  .admin-movie-item-title { font-size: 13px; font-weight: 600; flex: 1; }
+  .admin-movie-item-delete { background: rgba(192,57,43,0.2); border: 1px solid rgba(192,57,43,0.3); color: #E74C3C; border-radius: 4px; padding: 4px 10px; font-size: 12px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+  .admin-movie-item-delete:hover { background: var(--accent-red); color: #fff; }
+  .admin-toast { position: fixed; bottom: 32px; right: 32px; background: #1E1E2A; border: 1px solid var(--gold); border-radius: 10px; padding: 14px 22px; font-size: 14px; color: var(--gold); font-weight: 600; z-index: 99999; display: none; align-items: center; gap: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); animation: fadeUp 0.3s ease; }
+  .admin-toast.show { display: flex; }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header>
+  <div class="logo">Cine<span>V</span>ault</div>
+  <nav>
+    <a href="#">Bosh sahifa</a>
+    <a href="#">Filmlar</a>
+    <a href="#">Seriyalar</a>
+    <a href="#">Top Ro'yxat</a>
+    <a href="#" class="nav-btn">Premium</a>
+    <button class="admin-btn" onclick="openAdminPanel()">&#9881; Admin</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">&#127916; Yangi kolleksiya 2024</div>
+    <h1>Dunyoning eng<br>yaxshi <em>Kinolari</em><br>bir joyda</h1>
+    <p>Premium sifatli filmlar, professional tanqidchilar sharhlari va cheksiz kino zavqi. Hoziroq boshlang.</p>
+    <div class="hero-actions">
+      <a href="#movies" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Filmlarni Ko'ring
+      </a>
+      <a href="#featured" class="btn-secondary">Tanlangan Film</a>
+    </div>
+  </div>
+</section>
+
+<section class="featured-section" id="featured">
+  <div style="margin-bottom: 50px;">
+    <div class="section-label">Tavsiya Etilgan Film</div>
+    <h2 class="section-title">Muharrir Tanlovi</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="featured-grid">
+    <div class="featured-video-wrap" onclick="openModal('https://www.youtube.com/embed/uYPbbksJxIg?autoplay=1', 'Oppenheimer')">
+      <img src="https://img.youtube.com/vi/uYPbbksJxIg/maxresdefault.jpg" alt="Oppenheimer" onerror="this.src='https://img.youtube.com/vi/uYPbbksJxIg/hqdefault.jpg'">
+      <div class="featured-overlay">
+        <div class="featured-play">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="featured-info">
+      <div class="featured-tag">Tarixiy Drama</div>
+      <h2 class="featured-title">Oppenheimer<br><em>2023</em></h2>
+      <p class="featured-synopsis">J. Robert Oppenheimerni hayoti haqidagi epik drama — atom bombasi yaratuvchisi, "o'limning xudosi" deb atagan insonning dahshatli siri. Christopher Nolan tomonidan yaratilgan bu shoh asar zamonamizning eng buyuk filmidir.</p>
+      <div class="featured-stats">
+        <div class="stat"><span class="stat-value">9.1</span><span class="stat-label">IMDb Reyting</span></div>
+        <div class="stat"><span class="stat-value">180</span><span class="stat-label">Daqiqa</span></div>
+        <div class="stat"><span class="stat-value">7</span><span class="stat-label">Oskar Mukofoti</span></div>
+      </div>
+      <div class="critic-profile">
+        <div class="critic-profile-avatar"><img src="https://i.pravatar.cc/128?img=11" alt="Kamol Nazarov"></div>
+        <div class="critic-profile-info">
+          <div class="critic-profile-name">Kamol Nazarov</div>
+          <div class="critic-profile-role">&#11088; Bosh Kino Tanqidchi</div>
+          <div class="critic-profile-quote">Nolanning eng mukammal asari. Har bir kadr fikr uyg'otadi, har bir sahnada tarix yuragingizni titratadi.</div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <span style="background: rgba(192,57,43,0.2); color: #E74C3C; padding: 6px 14px; border-radius: 4px; font-size: 12px; font-weight: 600;">Tarix</span>
+        <span style="background: rgba(26,188,156,0.2); color: #1ABC9C; padding: 6px 14px; border-radius: 4px; font-size: 12px; font-weight: 600;">Drama</span>
+        <span style="background: rgba(212,175,55,0.2); color: var(--gold); padding: 6px 14px; border-radius: 4px; font-size: 12px; font-weight: 600;">Biografiya</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="movies">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Barcha Janrlar</div>
+      <h2 class="section-title">Mashhur Filmlar</h2>
+    </div>
+    <a href="#" class="section-link">Barchasini Ko'rish &rarr;</a>
+  </div>
+
+  <div class="movies-grid">
+
+    <div class="movie-card">
+      <div class="movie-thumb" onclick="openModal('https://www.youtube.com/embed/2LqzF5WauAw?autoplay=1', 'Interstellar')">
+        <img src="https://img.youtube.com/vi/2LqzF5WauAw/maxresdefault.jpg" alt="Interstellar" onerror="this.src='https://img.youtube.com/vi/2LqzF5WauAw/hqdefault.jpg'">
+        <div class="play-overlay"><div class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <span class="rating-badge">&#9733; 8.7</span>
+        <span class="genre-badge">Ilmiy</span>
+      </div>
+      <div class="movie-info">
+        <div class="movie-title">Interstellar</div>
+        <div class="movie-meta"><span>&#128197; 2014</span><span>&#9201; 169 daq</span><span>&#127917; Nolan</span></div>
+        <p class="movie-desc">Insoniyatni saqlab qolish uchun kosmosga jo'nagan astronavtlar vaqt va makon chegaralarini sinab ko'radi.</p>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      </div>
+      <div class="critic-section">
+        <div class="critic-avatar"><img src="https://i.pravatar.cc/88?img=5" alt="Sarvar"></div>
+        <div class="critic-content">
+          <div class="critic-name">Sarvar Toshmatov <span class="badge">Tanqidchi</span></div>
+          <p class="critic-review">"Interstellar — kinematografning cho'qqisi. Har bir kosmik kadr sizni shu qadar chuqur his-tuyg'ular girdobiga tortadi."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="movie-card">
+      <div class="movie-thumb" onclick="openModal('https://www.youtube.com/embed/kmJLuwP3MbY?autoplay=1', 'The Dark Knight')">
+        <img src="https://img.youtube.com/vi/kmJLuwP3MbY/maxresdefault.jpg" alt="The Dark Knight" onerror="this.src='https://img.youtube.com/vi/kmJLuwP3MbY/hqdefault.jpg'">
+        <div class="play-overlay"><div class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <span class="rating-badge">&#9733; 9.0</span>
+        <span class="genre-badge" style="background: #2C3E50;">Jangovar</span>
+      </div>
+      <div class="movie-info">
+        <div class="movie-title">The Dark Knight</div>
+        <div class="movie-meta"><span>&#128197; 2008</span><span>&#9201; 152 daq</span><span>&#127917; Nolan</span></div>
+        <p class="movie-desc">Batman shahar osoyishtaligi uchun Joker bilan kurashadi. Yaxshilik va yomonlik chegarasi nechog'li nozik.</p>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      </div>
+      <div class="critic-section">
+        <div class="critic-avatar"><img src="https://i.pravatar.cc/88?img=15" alt="Malika"></div>
+        <div class="critic-content">
+          <div class="critic-name">Malika Yusupova <span class="badge">Tanqidchi</span></div>
+          <p class="critic-review">"Heath Ledger o'ynaydigan Joker — kinematograf tarixidagi eng yodda qoladigan antiqahramon."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FIX #3: To'g'ri YouTube trailer ID'lari -->
+    <div class="movie-card">
+      <!-- Schindler's List official trailer ID: mGcHgBMCMkY -->
+      <div class="movie-thumb" onclick="openModal('https://www.youtube.com/embed/mGcHgBMCMkY?autoplay=1', &quot;Schindler&#39;s List&quot;)">
+        <img src="https://img.youtube.com/vi/mGcHgBMCMkY/maxresdefault.jpg" alt="Schindler's List" onerror="this.src='https://img.youtube.com/vi/mGcHgBMCMkY/hqdefault.jpg'">
+        <div class="play-overlay"><div class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <span class="rating-badge">&#9733; 9.0</span>
+        <span class="genre-badge" style="background: #6C3483;">Tarix</span>
+      </div>
+      <div class="movie-info">
+        <div class="movie-title">Schindler's List</div>
+        <div class="movie-meta"><span>&#128197; 1993</span><span>&#9201; 195 daq</span><span>&#127917; Spielberg</span></div>
+        <p class="movie-desc">Ikkinchi Jahon Urushi davrida bir nemis ishbilarmonining ming nafar yahudiy hayotini qutqarish haqidagi haqiqiy voqea.</p>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      </div>
+      <div class="critic-section">
+        <div class="critic-avatar"><img src="https://i.pravatar.cc/88?img=33" alt="Bekzod"></div>
+        <div class="critic-content">
+          <div class="critic-name">Bekzod Rahimov <span class="badge">Tanqidchi</span></div>
+          <p class="critic-review">"Har bir kadr vijdoningizni larzaga soladi. Spielberg bu filmda insonning eng ulug'vor fazilatini ko'rsatdi."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="movie-card">
+      <div class="movie-thumb" onclick="openModal('https://www.youtube.com/embed/-F7s8aEndQs?autoplay=1', 'Inception')">
+        <img src="https://img.youtube.com/vi/-F7s8aEndQs/maxresdefault.jpg" alt="Inception" onerror="this.src='https://img.youtube.com/vi/-F7s8aEndQs/hqdefault.jpg'">
+        <div class="play-overlay"><div class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <span class="rating-badge">&#9733; 8.8</span>
+        <span class="genre-badge" style="background: #1A5276;">Triller</span>
+      </div>
+      <div class="movie-info">
+        <div class="movie-title">Inception</div>
+        <div class="movie-meta"><span>&#128197; 2010</span><span>&#9201; 148 daq</span><span>&#127917; Nolan</span></div>
+        <p class="movie-desc">Tushlar olamiga kirib fikrni o'g'irlash texnikasi asosida qurilgan aql bovar qilmas kino.</p>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      </div>
+      <div class="critic-section">
+        <div class="critic-avatar"><img src="https://i.pravatar.cc/88?img=47" alt="Nilufar"></div>
+        <div class="critic-content">
+          <div class="critic-name">Nilufar Askarova <span class="badge">Tanqidchi</span></div>
+          <p class="critic-review">"Aql bilan his-tuyg'ularning birlikdagi ziyofati. Inception tomosha qilgandan keyin uxlashdan qo'rqasiz."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="movie-card">
+      <!-- The Godfather official trailer ID: sY1S34nyFSY was wrong → UaVTIH8mujA -->
+      <div class="movie-thumb" onclick="openModal('https://www.youtube.com/embed/UaVTIH8mujA?autoplay=1', 'The Godfather')">
+        <img src="https://img.youtube.com/vi/UaVTIH8mujA/maxresdefault.jpg" alt="The Godfather" onerror="this.src='https://img.youtube.com/vi/UaVTIH8mujA/hqdefault.jpg'">
+        <div class="play-overlay"><div class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <span class="rating-badge">&#9733; 9.2</span>
+        <span class="genre-badge" style="background: #7D6608;">Klassik</span>
+      </div>
+      <div class="movie-info">
+        <div class="movie-title">The Godfather</div>
+        <div class="movie-meta"><span>&#128197; 1972</span><span>&#9201; 175 daq</span><span>&#127917; Coppola</span></div>
+        <p class="movie-desc">Italiyancha mafiya oilasining taqdiri va kuchi haqidagi epik drama. Kinematografning eng baland cho'qqisi.</p>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      </div>
+      <div class="critic-section">
+        <div class="critic-avatar"><img src="https://i.pravatar.cc/88?img=59" alt="Jasur"></div>
+        <div class="critic-content">
+          <div class="critic-name">Jasur Hamidov <span class="badge">Tanqidchi</span></div>
+          <p class="critic-review">"Kino tarixi ikkiga bo'linadi: Godfather oldidan va keyin. Har bir jumlasi falsafa, har bir ko'rinish san'at asari."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="movie-card">
+      <div class="movie-thumb" onclick="openModal('https://www.youtube.com/embed/5xH0HfJHsaY?autoplay=1', 'Parasite')">
+        <img src="https://img.youtube.com/vi/5xH0HfJHsaY/maxresdefault.jpg" alt="Parasite" onerror="this.src='https://img.youtube.com/vi/5xH0HfJHsaY/hqdefault.jpg'">
+        <div class="play-overlay"><div class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <span class="rating-badge">&#9733; 8.5</span>
+        <span class="genre-badge" style="background: #148F77;">Komediya</span>
+      </div>
+      <div class="movie-info">
+        <div class="movie-title">Parasite</div>
+        <div class="movie-meta"><span>&#128197; 2019</span><span>&#9201; 132 daq</span><span>&#127917; Bong Joon-ho</span></div>
+        <p class="movie-desc">Kambag'al oila boy oilaga asta-sekin kirib boradi. Janubiy Koreya kinematografining Oscar olgan shoh asari.</p>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+      </div>
+      <div class="critic-section">
+        <div class="critic-avatar"><img src="https://i.pravatar.cc/88?img=44" alt="Shahlo"></div>
+        <div class="critic-content">
+          <div class="critic-name">Shahlo Mirzayeva <span class="badge">Tanqidchi</span></div>
+          <p class="critic-review">"Ijtimoiy tabaqalanishni bu qadar keskin va kulgi bilan aralashtirib ko'rsatgan film yo'q."</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="logo" style="font-size: 22px;">Cine<span>V</span>ault</div>
+  <p>&copy; 2024 CineVault &mdash; Premium Kino Platformasi. Barcha huquqlar himoyalangan.</p>
+  <p style="color: var(--gold); font-size: 13px;">&#127916; 1,240+ Film &bull; 89 Tanqidchi</p>
+</footer>
+
+<!-- Video Modal -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">&#10005;</button>
+    <div class="modal-video">
+      <div id="ytPlayer"></div>
+    </div>
+    <div class="modal-title" id="modalTitle"></div>
+
+    <div class="comments-section">
+      <div class="comments-header">
+        <span class="comments-icon">&#128172;</span>
+        <span class="comments-title">Izohlar</span>
+        <span class="comments-count" id="commentsCount">0 ta izoh</span>
+      </div>
+      <div class="comment-write">
+        <div class="comment-write-avatar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" opacity="0.6"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+        <div class="comment-write-box">
+          <input class="comment-name-input" id="commentName" type="text" placeholder="Ismingiz (ixtiyoriy)">
+          <textarea class="comment-textarea" id="commentText" placeholder="Bu film haqida fikringizni yozing..." rows="3"></textarea>
+          <div class="comment-write-actions">
+            <div class="comment-rating-pick">
+              <span style="font-size:12px;color:var(--text-muted);margin-right:6px;">Baho:</span>
+              <span class="star-pick" data-v="1" onclick="pickStar(1)">&#9733;</span>
+              <span class="star-pick" data-v="2" onclick="pickStar(2)">&#9733;</span>
+              <span class="star-pick" data-v="3" onclick="pickStar(3)">&#9733;</span>
+              <span class="star-pick" data-v="4" onclick="pickStar(4)">&#9733;</span>
+              <span class="star-pick" data-v="5" onclick="pickStar(5)">&#9733;</span>
+            </div>
+            <button class="comment-submit-btn" onclick="submitComment()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+              Yuborish
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="comments-list" id="commentsList">
+        <div class="no-comments" id="noComments">Hali izoh yo'q. Birinchi bo'lib fikr bildiring!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Panel -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel" onclick="event.stopPropagation()">
+    <button class="admin-close" onclick="closeAdminPanel()">&#10005;</button>
+    <div class="admin-title">&#9881; <span>Admin</span> Panel</div>
+    <div class="admin-subtitle">Yangi kino qo'shing &mdash; tomoshabinlar darhol ko'radi</div>
+
+    <div class="admin-form-group">
+      <label class="admin-label">Kino nomi *</label>
+      <input class="admin-input" id="adminTitle" type="text" placeholder="Masalan: The Matrix">
+    </div>
+    <div class="admin-form-group">
+      <label class="admin-label">YouTube URL yoki Video ID *</label>
+      <input class="admin-input" id="adminUrl" type="text" placeholder="https://youtube.com/watch?v=... yoki video ID">
+    </div>
+    <div class="admin-row">
+      <div class="admin-form-group">
+        <label class="admin-label">Janr</label>
+        <input class="admin-input" id="adminGenre" type="text" placeholder="Drama, Triller...">
+      </div>
+      <div class="admin-form-group">
+        <label class="admin-label">Yil</label>
+        <input class="admin-input" id="adminYear" type="text" placeholder="2024">
+      </div>
+    </div>
+    <div class="admin-form-group">
+      <label class="admin-label">Qisqacha tavsif</label>
+      <input class="admin-input" id="adminDesc" type="text" placeholder="Film haqida qisqacha...">
+    </div>
+    <button class="admin-submit" onclick="addMovie()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+      Kino Qo'shish
+    </button>
+    <hr class="admin-divider">
+    <div class="admin-list-title">Qo'shilgan Kinolar (<span id="addedCount">0</span>)</div>
+    <div class="admin-movie-list" id="adminMovieList">
+      <div style="color:#555; font-size:13px; text-align:center; padding:20px 0;">Hali kino qo'shilmagan</div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="admin-toast" id="adminToast"></div>
+
+<!-- YouTube IFrame API -->
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+  // ── Scroll progress ──
+  window.addEventListener('scroll', function() {
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = (scrollTop / docHeight) * 100;
+    document.getElementById('scrollProgress').style.width = progress + '%';
+  });
+
+  // ── YouTube Player ──
+  var ytPlayer = null;
+  var pendingVideoId = null;
+
+  function onYouTubeIframeAPIReady() {
+    ytPlayer = new YT.Player('ytPlayer', {
+      height: '100%',
+      width: '100%',
+      videoId: '',
+      playerVars: { autoplay: 1, controls: 1, rel: 0, modestbranding: 1, fs: 1, playsinline: 1 },
+      events: {
+        onReady: function(e) {
+          if (pendingVideoId) {
+            e.target.loadVideoById(pendingVideoId);
+            pendingVideoId = null;
+          }
+        }
+      }
+    });
+  }
+
+  // ── Modal ──
+  function openModal(url, title) {
+    var videoId = url.match(/embed\/([a-zA-Z0-9_-]+)/);
+    if (!videoId) return;
+    videoId = videoId[1];
+
+    currentMovieTitle = title;
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('videoModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+      ytPlayer.loadVideoById(videoId);
+    } else {
+      pendingVideoId = videoId;
+    }
+
+    selectedStar = 0;
+    document.querySelectorAll('.star-pick').forEach(function(s){ s.classList.remove('active'); });
+    var nameEl = document.getElementById('commentName');
+    var textEl = document.getElementById('commentText');
+    if (nameEl) nameEl.value = '';
+    if (textEl) textEl.value = '';
+    renderComments(title);
+  }
+
+  function closeModal() {
+    document.getElementById('videoModal').classList.remove('active');
+    document.body.style.overflow = '';
+    if (ytPlayer && typeof ytPlayer.stopVideo === 'function') {
+      ytPlayer.stopVideo();
+    }
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // ── Intersection observer ──
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'fadeUp 0.6s ease both';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.movie-card').forEach(function(card, i) {
+    card.style.animationDelay = (i * 0.1) + 's';
+    card.style.opacity = '0';
+    observer.observe(card);
+  });
+
+  // ── DATA STORE ──
+  var DB = {
+    key_comments: 'cinevault_comments',
+    key_movies: 'cinevault_movies',
+    getComments: function() {
+      try { return JSON.parse(localStorage.getItem(DB.key_comments) || '{}'); } catch(e) { return {}; }
+    },
+    saveComments: function(data) {
+      try { localStorage.setItem(DB.key_comments, JSON.stringify(data)); } catch(e) {}
+    },
+    getMovies: function() {
+      try { return JSON.parse(localStorage.getItem(DB.key_movies) || '[]'); } catch(e) { return []; }
+    },
+    saveMovies: function(data) {
+      try { localStorage.setItem(DB.key_movies, JSON.stringify(data)); } catch(e) {}
+    }
+  };
+
+  // ── COMMENTS ──
+  var currentMovieTitle = '';
+  var selectedStar = 0;
+
+  function pickStar(n) {
+    selectedStar = n;
+    document.querySelectorAll('.star-pick').forEach(function(s) {
+      s.classList.toggle('active', parseInt(s.getAttribute('data-v')) <= n);
+    });
+  }
+
+  function submitComment() {
+    var nameEl = document.getElementById('commentName');
+    var textEl = document.getElementById('commentText');
+    var name = nameEl.value.trim() || 'Anonim';
+    var text = textEl.value.trim();
+
+    if (!text) {
+      textEl.style.borderColor = '#E74C3C';
+      textEl.focus();
+      setTimeout(function(){ textEl.style.borderColor = ''; }, 2000);
+      return;
+    }
+
+    var comment = {
+      id: Date.now(),
+      name: name,
+      text: text,
+      stars: selectedStar,
+      time: new Date().toLocaleString('ru-RU', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}),
+      likes: 0,
+      liked: false
+    };
+
+    var allComments = DB.getComments();
+    if (!allComments[currentMovieTitle]) allComments[currentMovieTitle] = [];
+    allComments[currentMovieTitle].unshift(comment);
+    DB.saveComments(allComments);
+
+    textEl.value = '';
+    nameEl.value = '';
+    selectedStar = 0;
+    document.querySelectorAll('.star-pick').forEach(function(s){ s.classList.remove('active'); });
+
+    renderComments(currentMovieTitle);
+
+    textEl.style.borderColor = '#1ABC9C';
+    setTimeout(function(){ textEl.style.borderColor = ''; }, 1500);
+  }
+
+  function likeComment(id) {
+    var allComments = DB.getComments();
+    var arr = allComments[currentMovieTitle] || [];
+    var c = arr.find(function(x){ return x.id === id; });
+    if (!c) return;
+    c.liked = !c.liked;
+    c.likes += c.liked ? 1 : -1;
+    DB.saveComments(allComments);
+    renderComments(currentMovieTitle);
+  }
+
+  function renderComments(key) {
+    var list = document.getElementById('commentsList');
+    if (!list) return;
+    var allComments = DB.getComments();
+    var comments = allComments[key] || [];
+    var countEl = document.getElementById('commentsCount');
+    if (countEl) countEl.textContent = comments.length + ' ta izoh';
+
+    if (comments.length === 0) {
+      list.innerHTML = '<div class="no-comments">Hali izoh yo\'q. Birinchi bo\'lib fikr bildiring!</div>';
+      return;
+    }
+
+    list.innerHTML = comments.map(function(c) {
+      var initial = (c.name || 'A').charAt(0).toUpperCase();
+      var starsHtml = c.stars > 0
+        ? '<span class="comment-stars">' + '\u2605'.repeat(c.stars) + '\u2606'.repeat(5 - c.stars) + '</span>'
+        : '';
+      var likeClass = c.liked ? 'comment-like-btn liked' : 'comment-like-btn';
+      var likeCount = c.likes > 0 ? ' ' + c.likes : '';
+      return [
+        '<div class="comment-item">',
+          '<div class="comment-avatar">' + initial + '</div>',
+          '<div class="comment-body">',
+            '<div class="comment-meta">',
+              '<span class="comment-author">' + escHtml(c.name) + '</span>',
+              starsHtml,
+              '<span class="comment-time">' + c.time + '</span>',
+            '</div>',
+            '<div class="comment-text">' + escHtml(c.text) + '</div>',
+            '<button class="' + likeClass + '" onclick="likeComment(' + c.id + ')">\uD83D\uDC4D' + likeCount + ' Foydali</button>',
+          '</div>',
+        '</div>'
+      ].join('');
+    }).join('');
+  }
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+
+  // ── ADMIN ──
+  var addedMovies = [];
+
+  function extractVideoId(input) {
+    input = input.trim();
+    var patterns = [
+      /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+      /^([a-zA-Z0-9_-]{11})$/
+    ];
+    for (var i = 0; i < patterns.length; i++) {
+      var m = input.match(patterns[i]);
+      if (m) return m[1];
+    }
+    return null;
+  }
+
+  function openAdminPanel() {
+    document.getElementById('adminOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeAdminPanel() {
+    document.getElementById('adminOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // FIX #1: addEventListener — endi DOM tayyor bo'lgandan keyin qo'shamiz (DOMContentLoaded ichida)
+  function showToast(msg) {
+    var t = document.getElementById('adminToast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function(){ t.classList.remove('show'); }, 3000);
+  }
+
+  function addMovie() {
+    var title = document.getElementById('adminTitle').value.trim();
+    var urlInput = document.getElementById('adminUrl').value.trim();
+    var genre = document.getElementById('adminGenre').value.trim() || 'Film';
+    var year = document.getElementById('adminYear').value.trim() || '2024';
+    var desc = document.getElementById('adminDesc').value.trim() || 'Ajoyib kino.';
+
+    if (!title) { alert('Kino nomini kiriting!'); return; }
+    var videoId = extractVideoId(urlInput);
+    if (!videoId) { alert('Yaroqli YouTube URL yoki video ID kiriting!'); return; }
+
+    var movie = { title: title, videoId: videoId, genre: genre, year: year, desc: desc, id: Date.now() };
+
+    var movies = DB.getMovies();
+    movies.push(movie);
+    DB.saveMovies(movies);
+    addedMovies.push(movie);
+
+    renderMovieCard(movie);
+    updateAdminList();
+
+    document.getElementById('adminTitle').value = '';
+    document.getElementById('adminUrl').value = '';
+    document.getElementById('adminGenre').value = '';
+    document.getElementById('adminYear').value = '';
+    document.getElementById('adminDesc').value = '';
+
+    // FIX #2: Apostrof o'rniga HTML entity ishlatamiz
+    showToast('\u2705 "' + title + '" qo\u02BBshildi!');
+    closeAdminPanel();
+    setTimeout(function(){ document.getElementById('movies').scrollIntoView({behavior:'smooth'}); }, 300);
+  }
+
+  function renderMovieCard(movie) {
+    var thumbUrl = 'https://img.youtube.com/vi/' + movie.videoId + '/maxresdefault.jpg';
+    var embedUrl = 'https://www.youtube.com/embed/' + movie.videoId + '?autoplay=1';
+    var safeTitle = movie.title.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    var card = document.createElement('div');
+    card.className = 'movie-card';
+    card.id = 'card-' + movie.id;
+    card.style.animation = 'fadeUp 0.5s ease both';
+    card.innerHTML =
+      '<div class="movie-thumb" onclick="openModal(\'' + embedUrl + '\', \'' + safeTitle + '\')">' +
+        '<img src="' + thumbUrl + '" alt="' + movie.title + '" onerror="this.src=\'https://img.youtube.com/vi/' + movie.videoId + '/hqdefault.jpg\'">' +
+        '<div class="play-overlay"><div class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>' +
+        '<span class="rating-badge">\u2605 Yangi</span>' +
+        '<span class="genre-badge" style="background:#1A5276;">' + movie.genre + '</span>' +
+      '</div>' +
+      '<div class="movie-info">' +
+        '<div class="movie-title">' + movie.title + '</div>' +
+        '<div class="movie-meta"><span>\uD83D\uDCC5 ' + movie.year + '</span></div>' +
+        '<p class="movie-desc">' + movie.desc + '</p>' +
+        '<div class="stars">\u2605\u2605\u2605\u2605\u2605</div>' +
+      '</div>' +
+      '<div class="critic-section" style="justify-content:center;">' +
+        '<span style="font-size:12px;color:var(--gold);font-weight:600;">\u2B50 Admin tomonidan qo\u02BBshildi</span>' +
+      '</div>';
+    document.querySelector('#movies .movies-grid').appendChild(card);
+  }
+
+  function updateAdminList() {
+    var list = document.getElementById('adminMovieList');
+    var countEl = document.getElementById('addedCount');
+    if (countEl) countEl.textContent = addedMovies.length;
+    if (addedMovies.length === 0) {
+      list.innerHTML = '<div style="color:#555;font-size:13px;text-align:center;padding:20px 0;">Hali kino qo\'shilmagan</div>';
+      return;
+    }
+    list.innerHTML = addedMovies.map(function(m) {
+      return '<div class="admin-movie-item">' +
+        '<img src="https://img.youtube.com/vi/' + m.videoId + '/default.jpg" onerror="this.style.display=\'none\'">' +
+        '<span class="admin-movie-item-title">' + m.title + '</span>' +
+        '<button class="admin-movie-item-delete" onclick="deleteMovie(' + m.id + ')">' +
+          'O\'chirish' +
+        '</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  function deleteMovie(id) {
+    var movies = DB.getMovies().filter(function(m){ return m.id !== id; });
+    DB.saveMovies(movies);
+    addedMovies = addedMovies.filter(function(m){ return m.id !== id; });
+    var card = document.getElementById('card-' + id);
+    if (card) card.remove();
+    updateAdminList();
+    // FIX #2: apostrof o'rniga unicode
+    showToast('\uD83D\uDDD1 Kino o\u02BBchirildi');
+  }
+
+  // FIX #1: adminOverlay listener — DOMContentLoaded ichida
+  window.addEventListener('DOMContentLoaded', function() {
+    // adminOverlay click-outside
+    document.getElementById('adminOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closeAdminPanel();
+    });
+
+    // videoModal click-outside
+    document.getElementById('videoModal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    // Load saved movies
+    var saved = DB.getMovies();
+    addedMovies = saved.slice();
+    saved.forEach(function(m) { renderMovieCard(m); });
+    updateAdminList();
+  });
+</script>
+</body>
+</html>
